@@ -1,0 +1,13 @@
+services:
+  claude:
+    build: .
+    working_dir: /sandbox
+    volumes:
+      - ./sandbox:/sandbox
+      - claude-config:/home/node
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - GH_TOKEN=${GH_TOKEN}
+volumes:
+  claude-config:

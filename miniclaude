@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+if [ -f .env ]; then
+  source .env
+fi
+
+docker compose run --rm claude \
+  --dangerously-skip-permissions \
+  --model "${OLLAMA_MODEL}" \
+  "$@"
